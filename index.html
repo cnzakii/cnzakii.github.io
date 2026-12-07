@@ -59,6 +59,18 @@
       if (toggle) window.__navfolioTheme.toggle();
     });
 
+    // ClientRouter copies the next page's <html> attributes, which have no theme;
+    // set it on the incoming document so the page never paints in the wrong theme.
+    document.addEventListener('astro:before-swap', (event) => {
+      const theme = root.dataset.theme;
+      const next = event.newDocument;
+      next.documentElement.dataset.theme = theme;
+      next.documentElement.style.colorScheme = theme;
+      next
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', theme === 'dark' ? '#000000' : '#fbfbfd');
+    });
+
     document.addEventListener('DOMContentLoaded', syncThemeControls, { once: true });
     document.addEventListener('astro:page-load', syncThemeControls);
 
