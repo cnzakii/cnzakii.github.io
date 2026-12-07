@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="640" viewBox="0 0 760 320" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<title>遇到 bug 时的判断流程</title>
+<defs><marker id="bug-triage-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--paper-ink-soft,#6e6e73)"/></marker></defs>
+<rect x="16" y="46" width="96" height="52" rx="26" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="64.0" y="78.0" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">发现 bug</text>
+<rect x="140" y="46" width="196" height="52" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="238.0" y="78.0" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">测试本该发现它吗？</text>
+<rect x="380" y="46" width="196" height="52" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="478.0" y="78.0" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">同类问题出现过多次吗？</text>
+<rect x="140" y="156" width="196" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="238.0" y="185.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">先补测试，再修代码</text>
+<text x="238.0" y="206.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">测试覆盖不足</text>
+<rect x="380" y="156" width="196" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="478.0" y="185.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">调整结构</text>
+<text x="478.0" y="206.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">架构问题，不再打补丁</text>
+<rect x="616" y="156" width="128" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="680.0" y="185.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">直接修复</text>
+<text x="680.0" y="206.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">普通 bug</text>
+<rect x="140" y="252" width="604" height="48" rx="12" style="fill:color-mix(in srgb, var(--paper-accent,#0066cc) 8%, var(--paper-surface,#ffffff));stroke:var(--paper-accent,#0066cc);stroke-width:1.5"/>
+<text x="442" y="281" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--paper-accent,#0066cc)">最后都要沉淀为一个测试，或 AGENTS.md 里的一条规则</text>
+<polyline points="112,72 138,72" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+<polyline points="336,72 378,72" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+<text x="357" y="64" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">否</text>
+<polyline points="238,98 238,154" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+<text x="248" y="132" font-size="13" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">是</text>
+<polyline points="478,98 478,154" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+<text x="488" y="132" font-size="13" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">是</text>
+<polyline points="576,72 680,72 680,154" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+<text x="628" y="64" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">否</text>
+<polyline points="238,220 238,250" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+<polyline points="478,220 478,250" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+<polyline points="680,220 680,250" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"/>
+</svg>

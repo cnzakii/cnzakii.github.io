@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="568" viewBox="0 0 760 284" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<title>验证循环</title>
+<defs><marker id="verify-loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--paper-ink-soft,#6e6e73)"/></marker></defs>
+<rect x="168" y="24" width="436" height="246" rx="18" style="fill:color-mix(in srgb, var(--paper-accent,#0066cc) 4%, var(--paper-surface,#ffffff));stroke:var(--paper-line,#e5e5ea);stroke-width:1"/>
+<text x="186" y="52" font-size="13" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">AI 自主循环，不需要人在场</text>
+<rect x="16" y="76" width="124" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5;stroke-dasharray:6 5"/>
+<text x="78.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">人</text>
+<text x="78.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">设定目标与验收标准</text>
+<rect x="186" y="76" width="150" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="261.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">编写代码</text>
+<text x="261.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">AI</text>
+<rect x="436" y="76" width="150" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-accent,#0066cc);stroke-width:1.5"/>
+<text x="511.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-accent,#0066cc)">运行检查</text>
+<text x="511.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">测试 · h2spec · 互通</text>
+<rect x="311" y="186" width="150" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"/>
+<text x="386.0" y="215.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">读结果、修正</text>
+<text x="386.0" y="236.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">AI</text>
+<rect x="660" y="76" width="88" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5;stroke-dasharray:6 5"/>
+<text x="704.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">人</text>
+<text x="704.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">审阅、合并</text>
+<polyline points="140,108 184,108" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"/>
+<polyline points="336,108 434,108" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"/>
+<polyline points="511,140 511,218 463,218" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"/>
+<polyline points="311,218 261,218 261,142" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"/>
+<polyline points="586,108 658,108" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"/>
+<text x="520" y="186" font-size="14" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">未通过</text>
+<text x="632" y="98" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">全部通过</text>
+</svg>

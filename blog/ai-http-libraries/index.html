@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="zh-CN" data-palette="blue-soft"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.D1flA_eR.js"></script><script>
+  (() => {
+    const storageKey = 'navfolio-theme';
+    const root = document.documentElement;
+    const themeMeta = () => document.querySelector('meta[name="theme-color"]');
+    const systemTheme = () =>
+      window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const storedTheme = () => {
+      try {
+        return localStorage.getItem(storageKey);
+      } catch {
+        return null;
+      }
+    };
+    const setStoredTheme = (theme) => {
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch {}
+    };
+    const applyTheme = (theme, persist = true) => {
+      const nextTheme = theme === 'dark' ? 'dark' : 'light';
+      const toggleLabel = nextTheme === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+
+      root.dataset.theme = nextTheme;
+      root.style.colorScheme = nextTheme;
+      themeMeta()?.setAttribute('content', nextTheme === 'dark' ? '#000000' : '#f5f5f7');
+      for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+        button.setAttribute('aria-label', toggleLabel);
+        button.setAttribute('title', toggleLabel);
+      }
+      if (persist) setStoredTheme(nextTheme);
+      window.dispatchEvent(
+        new CustomEvent('navfolio:theme-change', { detail: { theme: nextTheme } }),
+      );
+    };
+    const syncThemeControls = () => {
+      applyTheme(root.dataset.theme || storedTheme() || systemTheme(), false);
+    };
+
+    applyTheme(storedTheme() || systemTheme(), false);
+
+    if (!window.__navfolioTheme) {
+      window.__navfolioTheme = {
+        toggle() {
+          applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+        },
+      };
+    }
+
+    if (window.__navfolioThemeInitialized) {
+      syncThemeControls();
+      return;
+    }
+
+    window.__navfolioThemeInitialized = true;
+
+    document.addEventListener('click', (event) => {
+      const toggle = event.target.closest?.('[data-theme-toggle]');
+      if (toggle) window.__navfolioTheme.toggle();
+    });
+
+    // ClientRouter copies the next page's <html> attributes, which have no theme;
+    // set it on the incoming document so the page never paints in the wrong theme.
+    document.addEventListener('astro:before-swap', (event) => {
+      const theme = root.dataset.theme;
+      const next = event.newDocument;
+      next.documentElement.dataset.theme = theme;
+      next.documentElement.style.colorScheme = theme;
+      next
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f7');
+    });
+
+    document.addEventListener('DOMContentLoaded', syncThemeControls, { once: true });
+    document.addEventListener('astro:page-load', syncThemeControls);
+
+    window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+      if (!storedTheme()) applyTheme(event.matches ? 'dark' : 'light', false);
+    });
+  })();
+</script><script>
+  // With a #heading in the URL, hold the first paint until that heading is parsed, so the page
+  // does not show its top and then jump down (Chrome 124+; other browsers ignore it).
+  if (location.hash) {
+    const expect = document.createElement('link');
+    expect.rel = 'expect';
+    expect.href = location.hash;
+    expect.setAttribute('blocking', 'render');
+    document.head.append(expect);
+  }
+</script><link rel="icon" type="image/svg+xml" href="/zakii-step-mark.svg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#f5f5f7"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Zaki's Blog" href="https://cnzakii.com/rss.xml"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://cnzakii.com/blog/ai-http-libraries/"><title>一个月，三个 HTTP 协议库：我的 AI 编程实践 | Zaki&#39;s Blog</title><meta name="title" content="一个月，三个 HTTP 协议库：我的 AI 编程实践 | Zaki's Blog"><meta name="description" content="用 Claude Code 为 Python 写了 HTTP/1.1、HTTP/2、QUIC 与 HTTP/3 三个 Sans-I/O 协议库。这篇文章回顾整个过程，并总结三条经验：先找到验证手段，约束结果而不是过程，把反复出现的错误变成规则。"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Zaki's Blog"><meta property="og:url" content="https://cnzakii.com/blog/ai-http-libraries/"><meta property="og:title" content="一个月，三个 HTTP 协议库：我的 AI 编程实践 | Zaki's Blog"><meta property="og:description" content="用 Claude Code 为 Python 写了 HTTP/1.1、HTTP/2、QUIC 与 HTTP/3 三个 Sans-I/O 协议库。这篇文章回顾整个过程，并总结三条经验：先找到验证手段，约束结果而不是过程，把反复出现的错误变成规则。"><meta property="og:image" content="https://cnzakii.com/og/ai-http-libraries.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://cnzakii.com/blog/ai-http-libraries/"><meta property="twitter:title" content="一个月，三个 HTTP 协议库：我的 AI 编程实践 | Zaki's Blog"><meta property="twitter:description" content="用 Claude Code 为 Python 写了 HTTP/1.1、HTTP/2、QUIC 与 HTTP/3 三个 Sans-I/O 协议库。这篇文章回顾整个过程，并总结三条经验：先找到验证手段，约束结果而不是过程，把反复出现的错误变成规则。"><meta property="twitter:image" content="https://cnzakii.com/og/ai-http-libraries.png"><meta property="article:published_time" content="2026-12-07T00:00:00.000Z"><meta property="article:author" content="Zaki Chen"><meta property="article:tag" content="AI"><meta property="article:tag" content="Python"><meta property="article:tag" content="HTTP"><meta property="article:tag" content="Sans-I/O"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一个月，三个 HTTP 协议库：我的 AI 编程实践","description":"用 Claude Code 为 Python 写了 HTTP/1.1、HTTP/2、QUIC 与 HTTP/3 三个 Sans-I/O 协议库。这篇文章回顾整个过程，并总结三条经验：先找到验证手段，约束结果而不是过程，把反复出现的错误变成规则。","datePublished":"2026-12-07T00:00:00.000Z","url":"https://cnzakii.com/blog/ai-http-libraries/","image":"https://cnzakii.com/og/ai-http-libraries.png","inLanguage":"zh-CN","keywords":"AI,Python,HTTP,Sans-I/O","author":{"@type":"Person","name":"Zaki Chen","url":"https://cnzakii.com"}}</script><link rel="stylesheet" href="/_astro/BlogArticle.DGHugcws.css"><style>.metadata-item[data-astro-cid-vgzgwsdt]{align-items:center;min-width:0;display:inline-flex}.metadata-item-icon[data-astro-cid-vgzgwsdt]{gap:8px}.metadata-item-icon[data-astro-cid-vgzgwsdt].metadata-item-separated{margin-inline-start:12px}.metadata-item-icon[data-astro-cid-vgzgwsdt] .metadata-icon{color:var(--paper-ink-faint);flex:none;margin-inline:2px 1px}.metadata-content[data-astro-cid-vgzgwsdt]{flex-wrap:wrap;align-items:center;min-width:0;display:inline-flex}@media (width<=640px){.metadata-item-icon[data-astro-cid-vgzgwsdt]{min-width:auto;display:inline}.metadata-item-icon[data-astro-cid-vgzgwsdt] .metadata-icon{vertical-align:-.18em;margin-inline:.08em .42em}.metadata-content[data-astro-cid-vgzgwsdt]{white-space:normal;max-width:100%;display:inline;overflow:visible}}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.BTpx7nOw.css"></head><body class="blog-detail-page"><header class="blog-top-nav" data-pagefind-ignore data-toc-open-label="打开目录" data-toc-close-label="关闭目录" data-astro-cid-adsqeljt><button class="mobile-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-menu" data-mobile-menu-toggle data-astro-cid-adsqeljt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="18" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-adsqeljt="true" class="lucide lucide-menu"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button><a class="brand" href="/" aria-label="返回 Zaki's Blog 首页" data-astro-cid-adsqeljt><svg class="brand-mark" aria-hidden="true" viewBox="0 0 100 100" data-astro-cid-adsqeljt><path class="brand-step" d="M27.5 48.5C26.7 43.8 29.4 40.7 33.7 39.8C38 38.9 41.5 41.7 42.3 46.5L47 79.4C47.7 84.3 44.9 87.7 40.7 88.5C36.4 89.3 32.9 86.5 32.1 81.7Z" data-astro-cid-adsqeljt></path><path class="brand-step" d="M57.8 43.3C58.6 38.4 62 35.3 66.3 36.1C70.6 36.9 73.1 40.5 72.3 45.3L67.8 78.2C67.1 83.1 63.7 86 59.5 85.2C55.2 84.4 52.7 80.9 53.5 76.1Z" data-astro-cid-adsqeljt></path><circle class="brand-dot" cx="30.8" cy="24.8" r="8.8" data-astro-cid-adsqeljt></circle><circle class="brand-dot" cx="69.1" cy="16.8" r="9.2" data-astro-cid-adsqeljt></circle></svg><span class="brand-title" data-astro-cid-adsqeljt><span data-astro-cid-adsqeljt>Zaki&#39;s Blog</span><span class="brand-route" data-astro-cid-adsqeljt> · 文章</span></span></a><nav class="nav-links" aria-label="站点导航" data-astro-cid-adsqeljt><a class="nav-link" href="/" data-astro-cid-adsqeljt>首页</a><a class="nav-link active" href="/blog" data-astro-cid-adsqeljt>文章</a><a class="nav-link" href="/projects" data-astro-cid-adsqeljt>项目</a><a class="nav-link" href="/about" data-astro-cid-adsqeljt>关于</a></nav><nav class="mobile-menu-panel" id="mobile-nav-menu" aria-label="移动端导航" data-mobile-menu data-astro-cid-adsqeljt><a class="mobile-menu-link" href="/" data-mobile-menu-link data-astro-cid-adsqeljt>首页</a><a class="mobile-menu-link active" href="/blog" data-mobile-menu-link data-astro-cid-adsqeljt>文章</a><a class="mobile-menu-link" href="/projects" data-mobile-menu-link data-astro-cid-adsqeljt>项目</a><a class="mobile-menu-link" href="/about" data-mobile-menu-link data-astro-cid-adsqeljt>关于</a></nav><div class="nav-actions" aria-label="页面操作" data-astro-cid-adsqeljt><a href="https://github.com/cnzakii" target="_blank" rel="noreferrer" aria-label="打开 GitHub 个人主页" title="GitHub 主页" data-astro-cid-adsqeljt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="17" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-adsqeljt="true" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><button type="button" data-theme-toggle aria-label="切换主题" data-astro-cid-adsqeljt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="17" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-adsqeljt="true" class="lucide lucide-moon theme-icon-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="17" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-adsqeljt="true" class="lucide lucide-sun theme-icon-sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><div class="site-search" data-site-search-root data-search-max-results="6" data-search-idle-label="搜索标题、标签或正文。" data-search-loading-label="正在搜索…" data-search-empty-label="没有找到相关内容。" data-search-unavailable-label="搜索暂时不可用。" data-search-results-label="{count} 个结果" data-search-kind-blog-note="文章" data-search-kind-blog-index="文章列表" data-search-kind-page="页面" data-search-match-label="匹配内容" data-pagefind-ignore data-astro-cid-7yy3665x><button class="site-search-trigger" type="button" aria-label="搜索" aria-expanded="false" aria-controls="site-search-dialog" title="搜索 (Ctrl K / Cmd K)" data-site-search-trigger data-astro-cid-7yy3665x><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="17" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-7yy3665x="true" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button><div class="site-search-layer" data-site-search-layer data-site-search-backdrop data-astro-cid-7yy3665x><section class="site-search-dialog" id="site-search-dialog" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-site-search-dialog data-astro-cid-7yy3665x><header class="site-search-head" data-astro-cid-7yy3665x><div data-astro-cid-7yy3665x><p id="site-search-title" data-astro-cid-7yy3665x>搜索</p><span data-astro-cid-7yy3665x>Ctrl K / Cmd K</span></div><button class="site-search-close" type="button" aria-label="关闭搜索" title="关闭搜索" data-site-search-close data-astro-cid-7yy3665x><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="17" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-7yy3665x="true" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header><label class="site-search-input-wrap" data-astro-cid-7yy3665x><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="16" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-7yy3665x="true" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" data-site-search-input data-astro-cid-7yy3665x></label><p class="site-search-status" data-site-search-status data-astro-cid-7yy3665x>搜索标题、标签或正文。</p><ol class="site-search-results" data-site-search-results data-astro-cid-7yy3665x></ol></section></div></div><script type="module" src="/_astro/SiteSearch.astro_astro_type_script_index_0_lang.BRIXxSUn.js"></script><button class="toc-action" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="mobile-toc-menu" title="目录" data-mobile-toc-trigger data-astro-cid-adsqeljt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="17" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-adsqeljt="true" class="lucide lucide-list-tree"><path d="M8 5h13"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="M3 10a2 2 0 0 0 2 2h3"></path><path d="M3 5v12a2 2 0 0 0 2 2h3"></path></svg></button></div><nav class="mobile-toc-panel" id="mobile-toc-menu" aria-label="目录" data-nav-toc-menu data-toc-root data-toc-scroll data-astro-cid-adsqeljt><p data-astro-cid-adsqeljt>目录</p><ol class="toc-tree"><li class="toc-tree-item"><a href="#背景" data-nav-toc-link data-toc-link data-toc-hash="#背景" data-state="active">背景</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#现有的-python-协议库" data-nav-toc-link data-toc-link data-toc-hash="#现有的-python-协议库">现有的 Python 协议库</a></li><li class="toc-tree-item"><a href="#什么是-sans-io" data-nav-toc-link data-toc-link data-toc-hash="#什么是-sans-io">什么是 Sans-I/O</a></li><li class="toc-tree-item"><a href="#实现方式与结果" data-nav-toc-link data-toc-link data-toc-hash="#实现方式与结果">实现方式与结果</a></li></ol></li><li class="toc-tree-item"><a href="#为什么能这么快可验证性" data-nav-toc-link data-toc-link data-toc-hash="#为什么能这么快可验证性">为什么能这么快：可验证性</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#瓶颈从写转移到了验" data-nav-toc-link data-toc-link data-toc-hash="#瓶颈从写转移到了验">瓶颈从「写」转移到了「验」</a></li><li class="toc-tree-item"><a href="#相关观点" data-nav-toc-link data-toc-link data-toc-hash="#相关观点">相关观点</a></li><li class="toc-tree-item"><a href="#协议库为什么特别适合" data-nav-toc-link data-toc-link data-toc-hash="#协议库为什么特别适合">协议库为什么特别适合</a></li></ol></li><li class="toc-tree-item"><a href="#协作方式从规定过程到搭建-harness" data-nav-toc-link data-toc-link data-toc-hash="#协作方式从规定过程到搭建-harness">协作方式：从规定过程到搭建 harness</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#第一阶段没有边界" data-nav-toc-link data-toc-link data-toc-hash="#第一阶段没有边界">第一阶段：没有边界</a></li><li class="toc-tree-item"><a href="#第二阶段规定过程" data-nav-toc-link data-toc-link data-toc-hash="#第二阶段规定过程">第二阶段：规定过程</a></li><li class="toc-tree-item"><a href="#第三阶段只约束边界和结果" data-nav-toc-link data-toc-link data-toc-hash="#第三阶段只约束边界和结果">第三阶段：只约束边界和结果</a></li><li class="toc-tree-item"><a href="#为什么约束要变少" data-nav-toc-link data-toc-link data-toc-hash="#为什么约束要变少">为什么约束要变少</a></li></ol></li><li class="toc-tree-item"><a href="#人负责什么" data-nav-toc-link data-toc-link data-toc-hash="#人负责什么">人负责什么</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#让-ai-发散由人收敛" data-nav-toc-link data-toc-link data-toc-hash="#让-ai-发散由人收敛">让 AI 发散，由人收敛</a></li><li class="toc-tree-item"><a href="#把一次的错误变成永久的约束" data-nav-toc-link data-toc-link data-toc-hash="#把一次的错误变成永久的约束">把一次的错误变成永久的约束</a></li></ol></li><li class="toc-tree-item"><a href="#总结" data-nav-toc-link data-toc-link data-toc-hash="#总结">总结</a></li><li class="toc-tree-item"><a href="#项目地址" data-nav-toc-link data-toc-link data-toc-hash="#项目地址">项目地址</a></li></ol></nav></header><script type="module">var e=()=>{for(let e of document.querySelectorAll(`.blog-top-nav`)){let t=e.querySelector(`[data-mobile-menu-toggle]`),n=e.querySelector(`[data-mobile-menu]`),r=e.querySelector(`[data-mobile-toc-trigger]`),i=e.querySelector(`[data-nav-toc-menu]`);if(!e.dataset.scrollHideReady){e.dataset.scrollHideReady=`true`;let t=window.scrollY,n=0,r=t=>{e.dataset.navHidden=t?`true`:`false`,e.toggleAttribute(`inert`,t),e.toggleAttribute(`aria-hidden`,t)},i=()=>window.scrollY<=24||e.dataset.mobileMenuOpen===`true`||e.dataset.mobileTocOpen===`true`||e.matches(`:focus-within`),a=()=>{n=0;let e=window.scrollY,a=e-t;i()?(r(!1),t=e):Math.abs(a)<8||(Math.abs(a)>window.innerHeight||r(a>0&&e>96),t=e)};window.addEventListener(`scroll`,()=>{n||=window.requestAnimationFrame(a)},{passive:!0}),window.addEventListener(`resize`,()=>{window.scrollY<=24&&r(!1)}),r(!1)}if(t&&n&&!e.dataset.mobileMenuReady){e.dataset.mobileMenuReady=`true`;let a=n=>{e.dataset.mobileMenuOpen=n?`true`:`false`,t.setAttribute(`aria-expanded`,String(n)),t.setAttribute(`aria-label`,n?`Close navigation menu`:`Open navigation menu`)},o=t=>{if(!r||!i)return;let n=e.dataset.tocOpenLabel??`Open table of contents`,a=e.dataset.tocCloseLabel??`Close table of contents`;e.dataset.mobileTocOpen=t?`true`:`false`,r.setAttribute(`aria-expanded`,String(t)),r.setAttribute(`aria-label`,t?a:n)};t.addEventListener(`click`,()=>{let t=e.dataset.mobileMenuOpen!==`true`;a(t),e.dataset.navHidden=`false`,t&&o(!1)}),n.addEventListener(`click`,e=>{e.target.closest?.(`[data-mobile-menu-link]`)&&a(!1)}),r?.addEventListener(`click`,()=>{let t=e.dataset.mobileTocOpen!==`true`;o(t),e.dataset.navHidden=`false`,t&&a(!1)}),i?.addEventListener(`click`,e=>{e.target.closest?.(`[data-nav-toc-link]`)&&o(!1)}),document.addEventListener(`click`,t=>{e.contains(t.target)||(a(!1),o(!1))}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&(a(!1),o(!1))})}}};e(),document.addEventListener(`astro:page-load`,e);</script><div class="blog-background" aria-hidden="true"></div><main class="blog-layout" data-pagefind-body><div class="article-column"><article class="article-card"><header class="article-header" data-astro-cid-vxsv5k5u><h1 data-pagefind-meta="title" data-astro-cid-vxsv5k5u><span class="title-part" data-astro-cid-vxsv5k5u>一个月，三个 HTTP 协议库：</span><span class="title-part" data-astro-cid-vxsv5k5u>我的 AI 编程实践</span></h1><div class="meta-line" aria-label="文章元信息" data-astro-cid-vxsv5k5u><span class="metadata-item metadata-item-date metadata-item-icon" data-astro-cid-vgzgwsdt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.9" width="14" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-vgzgwsdt="true" aria-hidden="true" focusable="false" style="--icon-size: 14px;" class="lucide lucide-pencil-line site-icon metadata-icon"><path d="M13 21h8"></path><path d="m15 5 4 4"></path><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg><span class="metadata-content" data-astro-cid-vgzgwsdt><time datetime="2026-12-07T00:00:00.000Z">2026-12-07</time></span></span><span class="metadata-item metadata-item-words metadata-item-separated metadata-item-icon" data-astro-cid-vgzgwsdt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.9" width="14" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-vgzgwsdt="true" aria-hidden="true" focusable="false" style="--icon-size: 14px;" class="lucide lucide-pen-tool site-icon metadata-icon"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"></path><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"></path><path d="m2.3 2.3 7.286 7.286"></path><circle cx="11" cy="11" r="2"></circle></svg><span class="metadata-content" data-astro-cid-vgzgwsdt>4,217 字</span></span><span class="metadata-item metadata-item-reading metadata-item-separated metadata-item-icon" data-astro-cid-vgzgwsdt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.9" width="14" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-vgzgwsdt="true" aria-hidden="true" focusable="false" style="--icon-size: 14px;" class="lucide lucide-book-open-check site-icon metadata-icon"><path d="M12 21V7"></path><path d="m16 12 2 2 4-4"></path><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"></path></svg><span class="metadata-content" data-astro-cid-vgzgwsdt>约 11 分钟</span></span><span class="metadata-item metadata-item-tags metadata-item-separated metadata-item-icon tag-list" data-astro-cid-vgzgwsdt><svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.9" width="14" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-vgzgwsdt="true" aria-hidden="true" focusable="false" style="--icon-size: 14px;" class="lucide lucide-tags site-icon metadata-icon"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"></path><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"></path><circle cx="10.5" cy="6.5" r=".5" fill="currentColor"></circle></svg><span class="metadata-content" data-astro-cid-vgzgwsdt><a class="tag" href="/tags/ai/" data-astro-cid-vxsv5k5u>#AI</a><a class="tag" href="/tags/python/" data-astro-cid-vxsv5k5u>#Python</a><a class="tag" href="/tags/http/" data-astro-cid-vxsv5k5u>#HTTP</a><a class="tag" href="/tags/sans-i-o/" data-astro-cid-vxsv5k5u>#Sans-I/O</a></span></span></div><div class="group-meta-line" aria-label="文章分组" data-astro-cid-vxsv5k5u><span class="group-meta-item" data-astro-cid-vxsv5k5u><svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.9" width="15" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-vxsv5k5u="true" aria-hidden="true" focusable="false" style="--icon-size: 15px;" class="lucide lucide-folder-open site-icon"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg><span class="group-label" data-astro-cid-vxsv5k5u>分类</span><span class="group-list" data-astro-cid-vxsv5k5u><a class="group-link" href="/blog/categories/开源/" data-astro-cid-vxsv5k5u>开源</a></span></span></div><figure class="article-hero-image" data-astro-cid-vxsv5k5u><img src="/_astro/cover.fndxqhFO_Z1b1tAp.svg" alt loading="lazy" data-astro-cid-vxsv5k5u="true" decoding="async" width="1020" height="510"></figure></header><section class="mobile-article-toc" aria-label="目录"><nav class="toc-card blog-card compact collapsible can-collapse" aria-label="目录" data-toc-root data-font="article" data-mobile-toc data-expanded="false" data-expand-aria-label="展开目录" data-collapse-aria-label="收起目录" data-expand-label="显示全部" data-collapse-label="收起" data-astro-cid-y2enqxn2><h2 data-astro-cid-y2enqxn2>目录</h2><div id="mobile-article-toc-list" class="toc-list-wrap" data-toc-scroll data-astro-cid-y2enqxn2><ol class="toc-tree"><li class="toc-tree-item"><a href="#背景" data-toc-link data-toc-hash="#背景" data-state="active">背景</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#现有的-python-协议库" data-toc-link data-toc-hash="#现有的-python-协议库">现有的 Python 协议库</a></li><li class="toc-tree-item"><a href="#什么是-sans-io" data-toc-link data-toc-hash="#什么是-sans-io">什么是 Sans-I/O</a></li><li class="toc-tree-item"><a href="#实现方式与结果" data-toc-link data-toc-hash="#实现方式与结果">实现方式与结果</a></li></ol></li><li class="toc-tree-item"><a href="#为什么能这么快可验证性" data-toc-link data-toc-hash="#为什么能这么快可验证性">为什么能这么快：可验证性</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#瓶颈从写转移到了验" data-toc-link data-toc-hash="#瓶颈从写转移到了验">瓶颈从「写」转移到了「验」</a></li><li class="toc-tree-item"><a href="#相关观点" data-toc-link data-toc-hash="#相关观点">相关观点</a></li><li class="toc-tree-item"><a href="#协议库为什么特别适合" data-toc-link data-toc-hash="#协议库为什么特别适合">协议库为什么特别适合</a></li></ol></li><li class="toc-tree-item"><a href="#协作方式从规定过程到搭建-harness" data-toc-link data-toc-hash="#协作方式从规定过程到搭建-harness">协作方式：从规定过程到搭建 harness</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#第一阶段没有边界" data-toc-link data-toc-hash="#第一阶段没有边界">第一阶段：没有边界</a></li><li class="toc-tree-item"><a href="#第二阶段规定过程" data-toc-link data-toc-hash="#第二阶段规定过程">第二阶段：规定过程</a></li><li class="toc-tree-item"><a href="#第三阶段只约束边界和结果" data-toc-link data-toc-hash="#第三阶段只约束边界和结果">第三阶段：只约束边界和结果</a></li><li class="toc-tree-item"><a href="#为什么约束要变少" data-toc-link data-toc-hash="#为什么约束要变少">为什么约束要变少</a></li></ol></li><li class="toc-tree-item"><a href="#人负责什么" data-toc-link data-toc-hash="#人负责什么">人负责什么</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#让-ai-发散由人收敛" data-toc-link data-toc-hash="#让-ai-发散由人收敛">让 AI 发散，由人收敛</a></li><li class="toc-tree-item"><a href="#把一次的错误变成永久的约束" data-toc-link data-toc-hash="#把一次的错误变成永久的约束">把一次的错误变成永久的约束</a></li></ol></li><li class="toc-tree-item"><a href="#总结" data-toc-link data-toc-hash="#总结">总结</a></li><li class="toc-tree-item"><a href="#项目地址" data-toc-link data-toc-hash="#项目地址">项目地址</a></li></ol><script>
+          // Before first paint, move the active mark to the section named in the URL hash, so
+          // the TOC does not jump when toc-spy takes over after load.
+          (() => {
+            const wrap = document.currentScript.parentElement;
+            let hash = location.hash;
+            try {
+              hash = decodeURIComponent(hash);
+            } catch {}
+            const links = [...wrap.querySelectorAll('a[data-toc-hash]')];
+            const link = hash && links.find((a) => a.dataset.tocHash === hash);
+            if (!link) return;
+            for (const a of links) a.removeAttribute('data-state');
+            link.dataset.state = 'active';
+          })();
+        </script></div><button class="toc-expand" type="button" aria-label="展开目录" aria-expanded="false" aria-controls="mobile-article-toc-list" data-toc-expand data-astro-cid-y2enqxn2><span data-expand-label data-astro-cid-y2enqxn2>显示全部</span><i aria-hidden="true" data-astro-cid-y2enqxn2></i></button></nav><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.B_zliHHg.js"></script></section><section id="article-start" class="article-content"><p>今年 7 月到 12 月，我利用业余时间为 Python 写了三个 HTTP 协议库：</p>
+<ul>
+<li><a href="https://github.com/cnzakii/h11r">h11r</a>：HTTP/1.1，协议内核用 Rust 实现；</li>
+<li><a href="https://github.com/cnzakii/ngh2">ngh2</a>：HTTP/2，基于 nghttp2；</li>
+<li><a href="https://github.com/cnzakii/ngquic">ngquic</a>：QUIC 与 HTTP/3，基于 ngtcp2 和 nghttp3。</li>
+</ul>
+<p>在协议层，它们比对应的纯 Python 实现快数倍到数十倍。代码几乎全部由 Claude Code 编写。按有提交的天数计算，三个库一共用了一个多月；最后一个 ngquic 从创建仓库到 QUIC 和 HTTP/3 可用，不到两周。</p>
+<p>这篇文章想回答两个问题：用 AI 做这件事，为什么可以这么快？在这个过程中，我和 AI 的协作方式又是怎样演变的？下面先介绍项目，再从可验证性、协作方式和人的角色三个方面总结经验。</p>
+<h2 id="背景">背景<a class="heading-anchor" href="#背景" aria-label="链接到本节" data-pagefind-ignore=""></a></h2>
+<h3 id="现有的-python-协议库">现有的 Python 协议库<a class="heading-anchor" href="#现有的-python-协议库" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>Python 生态中，HTTP 协议层最常用的是 h11（HTTP/1.1）、h2（HTTP/2）和 aioquic（QUIC 与 HTTP/3），httpx、Hypercorn 等上层库都建立在它们之上。这几个库的设计很好，但都是纯 Python 实现，而协议解析是逐字节的工作，恰好是 Python 最不擅长的。我的目标是保留它们的设计思路，把协议处理换成原生代码。</p>
+<h3 id="什么是-sans-io">什么是 Sans-I/O<a class="heading-anchor" href="#什么是-sans-io" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>三个新库沿用了 h11、h2、aioquic 的 <a href="https://sans-io.readthedocs.io/">Sans-I/O</a> 设计。Sans-I/O 指协议库本身不做任何 I/O：不打开 socket，不启动事件循环，也不读取时钟。应用把从网络收到的字节交给协议库，协议库返回解析出的事件；应用调用协议库发起请求或响应，协议库返回需要发送的字节。什么时候读写、怎样读写，都由应用决定。</p>
+<figure><svg role="img" aria-label="Sans-I/O 的分工：你的代码负责所有 I/O，协议库只处理字节和事件" xmlns="http://www.w3.org/2000/svg" width="1520" height="600" viewBox="0 0 760 300" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Noto Sans CJK SC&#x27;, &#x27;Microsoft YaHei&#x27;, sans-serif">
+<title>Sans-I/O 的分工</title>
+<defs><marker id="sans-io-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--paper-ink-soft,#6e6e73)"></path></marker></defs>
+<text x="44" y="146" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">网络</text>
+<text x="44" y="168" font-size="12" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">TCP / UDP</text>
+<polyline points="84,150 114,150" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-start="url(#sans-io-arrow)" marker-end="url(#sans-io-arrow)"></polyline>
+<rect x="120" y="40" width="210" height="220" rx="16" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:2;stroke-dasharray:6 5"></rect>
+<text x="225" y="82" font-size="19" font-weight="700" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">你的代码</text>
+<text x="225" y="106" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">负责所有 I/O</text>
+<line x1="150" y1="124" x2="300" y2="124" style="fill:none;stroke:var(--paper-line,#e5e5ea);stroke-width:1"></line>
+<text x="225" y="158" font-size="15" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">socket · TLS</text>
+<text x="225" y="188" font-size="15" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">asyncio / 线程 / Trio</text>
+<text x="225" y="218" font-size="15" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">超时 · 连接池 · 重试</text>
+<rect x="530" y="40" width="210" height="220" rx="16" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-accent,#0066cc);stroke-width:2"></rect>
+<text x="635" y="82" font-size="19" font-weight="700" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">协议库</text>
+<text x="635" y="106" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">只处理字节和事件</text>
+<line x1="560" y1="124" x2="710" y2="124" style="fill:none;stroke:var(--paper-line,#e5e5ea);stroke-width:1"></line>
+<text x="635" y="158" font-size="15" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">连接状态机</text>
+<text x="635" y="188" font-size="15" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">解析 · 校验 · 组帧</text>
+<text x="635" y="218" font-size="15" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">不碰网络，不读时钟</text>
+<polyline points="336,92 524,92" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#sans-io-arrow)"></polyline>
+<text x="430" y="83" font-size="13" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">收到的字节</text>
+<polyline points="524,140 336,140" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#sans-io-arrow)"></polyline>
+<text x="430" y="131" font-size="13" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">事件</text>
+<polyline points="336,188 524,188" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#sans-io-arrow)"></polyline>
+<text x="430" y="179" font-size="13" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">发请求、发响应</text>
+<polyline points="524,236 336,236" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#sans-io-arrow)"></polyline>
+<text x="430" y="227" font-size="13" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">要发送的字节</text>
+</svg>
+<figcaption>Sans-I/O 的分工：你的代码负责所有 I/O，协议库只处理字节和事件</figcaption></figure>
+<p>这样做的好处是协议逻辑与运行时彻底解耦：同一份实现可以用在 asyncio、Trio、多线程中，也可以完全在内存里运行。后文会看到，这一点对 AI 编程同样关键。</p>
+<p>比如，要测试 HTTP/1.1 服务端能否正确解析一个请求，只需要这样几行：</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.g2btm.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame has-title"><figcaption class="header"><span class="title">test_request.py</span></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C62C2C;--1:#F97583">import</span><span style="--0:#24292E;--1:#B392F0"> h11r</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#24292E;--1:#B392F0">server </span><span style="--0:#C62C2C;--1:#F97583">=</span><span style="--0:#24292E;--1:#B392F0"> h11r</span><span style="--0:#212121;--1:#BBBBBB">.</span><span style="--0:#6F42C1;--1:#B392F0">Connection</span><span style="--0:#212121;--1:#BBBBBB">(h11r.Role.SERVER)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#24292E;--1:#B392F0">server</span><span style="--0:#212121;--1:#BBBBBB">.</span><span style="--0:#6F42C1;--1:#B392F0">receive_data</span><span style="--0:#212121;--1:#BBBBBB">(</span><span style="--0:#C62C2C;--1:#F97583">b</span><span style="--0:#1E7734;--1:#FFAB70">"GET /hello HTTP/1.1\r\nHost: example.test\r\n\r\n"</span><span style="--0:#212121;--1:#BBBBBB">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#24292E;--1:#B392F0">request </span><span style="--0:#C62C2C;--1:#F97583">=</span><span style="--0:#24292E;--1:#B392F0"> server</span><span style="--0:#212121;--1:#BBBBBB">.</span><span style="--0:#6F42C1;--1:#B392F0">next_event</span><span style="--0:#212121;--1:#BBBBBB">()</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C62C2C;--1:#F97583">assert</span><span style="--0:#24292E;--1:#B392F0"> request</span><span style="--0:#212121;--1:#BBBBBB">.</span><span style="--0:#24292E;--1:#B392F0">method </span><span style="--0:#C62C2C;--1:#F97583">==</span><span style="--0:#24292E;--1:#B392F0"> </span><span style="--0:#C62C2C;--1:#F97583">b</span><span style="--0:#1E7734;--1:#FFAB70">"GET"</span><span style="--0:#24292E;--1:#B392F0"> </span><span style="--0:#C62C2C;--1:#F97583">and</span><span style="--0:#24292E;--1:#B392F0"> request</span><span style="--0:#212121;--1:#BBBBBB">.</span><span style="--0:#24292E;--1:#B392F0">target </span><span style="--0:#C62C2C;--1:#F97583">==</span><span style="--0:#24292E;--1:#B392F0"> </span><span style="--0:#C62C2C;--1:#F97583">b</span><span style="--0:#1E7734;--1:#FFAB70">"/hello"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="import h11rserver = h11r.Connection(h11r.Role.SERVER)server.receive_data(b&#x22;GET /hello HTTP/1.1\r\nHost: example.test\r\n\r\n&#x22;)request = server.next_event()assert request.method == b&#x22;GET&#x22; and request.target == b&#x22;/hello&#x22;"><div></div></button></div></figure></div>
+<p>没有 socket，没有事件循环，也没有超时，输入相同的字节，永远得到相同的事件。</p>
+<h3 id="实现方式与结果">实现方式与结果<a class="heading-anchor" href="#实现方式与结果" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<div class="markdown-table-scroll"><table>
+<thead>
+<tr>
+<th>库</th>
+<th>协议</th>
+<th>实现方式</th>
+<th>对比对象</th>
+<th>性能提升</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h11r</td>
+<td>HTTP/1.1</td>
+<td>Rust 内核，通过 PyO3 提供 Python 接口</td>
+<td>h11</td>
+<td>4–20 倍</td>
+</tr>
+<tr>
+<td>ngh2</td>
+<td>HTTP/2</td>
+<td>Cython 封装 nghttp2</td>
+<td>h2</td>
+<td>14–30 倍</td>
+</tr>
+<tr>
+<td>ngquic</td>
+<td>QUIC、HTTP/3</td>
+<td>Cython 封装 ngtcp2、nghttp3</td>
+<td>aioquic</td>
+<td>握手 4 倍，数据传输 24–80 倍</td>
+</tr>
+</tbody>
+</table></div>
+<p>HTTP/1.1 相对简单，协议内核由我自己用 Rust 实现。HTTP/2 和 HTTP/3 则复用了现成的 C 库：<a href="https://nghttp2.org/">nghttp2</a> 被 curl、Apache httpd 等项目使用多年，是成熟的 HTTP/2 实现；<a href="https://github.com/ngtcp2/ngtcp2">ngtcp2</a> 和 <a href="https://github.com/ngtcp2/nghttp3">nghttp3</a> 出自同一作者，是 curl 支持 HTTP/3 的后端之一。Python 这一层的工作，是把它们包装成符合 Python 习惯、带完整类型的 Sans-I/O 接口。</p>
+<aside class="callout callout-note">
+<p class="callout-title">备注</p>
+<p>性能测试参考了主流做法：请求速率和延迟的场景参照 gRPC 的 benchmark 指南，计时方法遵循 pyperf 的建议；客户端和服务端在同一进程的内存中对跑，只计算协议本身的开销。各场景的完整数据见各项目的 README。</p>
+</aside>
+<h2 id="为什么能这么快可验证性">为什么能这么快：可验证性<a class="heading-anchor" href="#为什么能这么快可验证性" aria-label="链接到本节" data-pagefind-ignore=""></a></h2>
+<h3 id="瓶颈从写转移到了验">瓶颈从「写」转移到了「验」<a class="heading-anchor" href="#瓶颈从写转移到了验" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>一个人写协议库，过去慢在两件事上：一是把代码写出来，二是确认它是对的。后者往往更耗时，需要反复对照 RFC、考虑边界情况、和其他实现互通。</p>
+<p>Coding agent 大幅降低了前者的成本，于是整体速度几乎完全取决于后者。如果正确性只能靠人读代码来判断，人就是瓶颈；<strong>如果正确性可以由机器判断，AI 就能自己完成「编写、运行、修正」的循环</strong>，不需要人守在旁边。</p>
+<figure><svg role="img" aria-label="验证循环：人只在循环之外设定目标和验收标准，循环之内由 AI 和自动检查完成" xmlns="http://www.w3.org/2000/svg" width="1520" height="568" viewBox="0 0 760 284" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Noto Sans CJK SC&#x27;, &#x27;Microsoft YaHei&#x27;, sans-serif">
+<title>验证循环</title>
+<defs><marker id="verify-loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--paper-ink-soft,#6e6e73)"></path></marker></defs>
+<rect x="168" y="24" width="436" height="246" rx="18" style="fill:color-mix(in srgb, var(--paper-accent,#0066cc) 4%, var(--paper-surface,#ffffff));stroke:var(--paper-line,#e5e5ea);stroke-width:1"></rect>
+<text x="186" y="52" font-size="13" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">AI 自主循环，不需要人在场</text>
+<rect x="16" y="76" width="124" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5;stroke-dasharray:6 5"></rect>
+<text x="78.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">人</text>
+<text x="78.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">设定目标与验收标准</text>
+<rect x="186" y="76" width="150" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="261.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">编写代码</text>
+<text x="261.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">AI</text>
+<rect x="436" y="76" width="150" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-accent,#0066cc);stroke-width:1.5"></rect>
+<text x="511.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-accent,#0066cc)">运行检查</text>
+<text x="511.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">测试 · h2spec · 互通</text>
+<rect x="311" y="186" width="150" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="386.0" y="215.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">读结果、修正</text>
+<text x="386.0" y="236.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">AI</text>
+<rect x="660" y="76" width="88" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5;stroke-dasharray:6 5"></rect>
+<text x="704.0" y="105.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">人</text>
+<text x="704.0" y="126.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">审阅、合并</text>
+<polyline points="140,108 184,108" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"></polyline>
+<polyline points="336,108 434,108" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"></polyline>
+<polyline points="511,140 511,218 463,218" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"></polyline>
+<polyline points="311,218 261,218 261,142" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"></polyline>
+<polyline points="586,108 658,108" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#verify-loop-arrow)"></polyline>
+<text x="520" y="186" font-size="14" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">未通过</text>
+<text x="632" y="98" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">全部通过</text>
+</svg>
+<figcaption>验证循环：人只在循环之外设定目标和验收标准，循环之内由 AI 和自动检查完成</figcaption></figure>
+<h3 id="相关观点">相关观点<a class="heading-anchor" href="#相关观点" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>这一点已经有不少人讨论过。AI 研究员 Jason Wei 在 2025 年 7 月的文章 <a href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law">Asymmetry of verification and verifier’s law</a> 中提出了「验证的不对称性」：很多任务验证起来比解决起来容易得多。他由此总结出「验证者定律」：</p>
+<blockquote>
+<p>The ease of training AI to solve a task is proportional to how verifiable the task is.</p>
+<p>训练 AI 解决一个任务的难易程度，与这个任务的可验证程度成正比。</p>
+</blockquote>
+<p>Andrej Karpathy 在 2025 年 11 月也<a href="https://x.com/karpathy/status/1990116666194456651">表达过类似的观点</a>：判断一项工作能否被 AI 自动化，最有预测力的指标是它是否可验证。</p>
+<p>Jason Wei 谈的是模型训练，Karpathy 谈的是哪些工作会被自动化。同样的规律，在日常使用 coding agent 时也成立：</p>
+<ul>
+<li>Simon Willison 在 2025 年 12 月用 Codex CLI 把纯 Python 的 HTML5 解析器 JustHTML 移植到了 JavaScript，前后用了 4 个多小时，新代码通过了 html5lib-tests 的 9,200 个测试。他的结论是：如果能把一个问题归结为一套可靠的测试，就可以放心地让 coding agent 循环运行，并且很有把握它最终会成功（<a href="https://simonwillison.net/2025/Dec/15/porting-justhtml/">原文</a>）。</li>
+<li>Anthropic 的 Nicholas Carlini 在 2026 年 2 月让多个 Claude 并行协作，从零写出一个能编译 Linux 内核的 C 编译器。他在<a href="https://www.anthropic.com/engineering/building-c-compiler">总结</a>中强调，任务的验证器必须近乎完美，否则 Claude 会去解决错误的问题。</li>
+<li>Claude Code 的创建者 Boris Cherny 也把「给 Claude 一个验证自己工作的方法」列为用好 Claude Code 最重要的一条建议。</li>
+</ul>
+<h3 id="协议库为什么特别适合">协议库为什么特别适合<a class="heading-anchor" href="#协议库为什么特别适合" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>Jason Wei 列出了易于验证的任务通常具备的特征，比如有客观的对错标准、验证快、可以大规模进行。协议库符合这些特征，而且还有现成的工具和实现可以对照：</p>
+<ul>
+<li><strong>有客观标准。</strong> RFC 规定了协议的每个细节，什么是对的不需要讨论。</li>
+<li><strong>验证快速、确定、可以大规模进行。</strong> 如前所示，在 Sans-I/O 设计下，测试只是「输入字节，检查事件」，不需要网络，毫秒级完成，结果每次都一样。</li>
+<li><strong>有可靠的验证工具。</strong> HTTP/2 有 <a href="https://github.com/summerwind/h2spec">h2spec</a>，HTTP/3 有 <a href="https://github.com/kazu-yamamoto/h3spec">h3spec</a>，QUIC 有 <a href="https://github.com/quic-interop/quic-interop-runner">QUIC Interop Runner</a>，可以和 quic-go、quiche、msquic、picoquic 等实现实际互通。它们之于协议库，就像 html5lib-tests 之于 HTML 解析器。</li>
+<li><strong>有成熟实现可对照。</strong> h11、hyper、Go 标准库、nghttp2 等实现可以随时参考；HTTP/2 和 HTTP/3 最复杂的部分，本身就由 nghttp2、ngtcp2 和 nghttp3 承担。</li>
+</ul>
+<p>HTTP/1.1 是个例外，它没有类似 h2spec 的公共测试套件，所以 h11r 自己搭了一套：</p>
+<ul>
+<li>按 RFC 9110 和 RFC 9112 逐条编写的一致性测试；</li>
+<li>和 Node.js 的 HTTP 解析器 <a href="https://github.com/nodejs/llhttp">llhttp</a> 做差分测试：同一段字节交给两边解析，结果必须一致，每一处有意的差异都要注明所依据的 RFC 条款；</li>
+<li>和 curl、Node.js 的实际互通测试，以及模糊测试。</li>
+</ul>
+<p>这些检查同样不需要人来判断对错。</p>
+<h2 id="协作方式从规定过程到搭建-harness">协作方式：从规定过程到搭建 harness<a class="heading-anchor" href="#协作方式从规定过程到搭建-harness" aria-label="链接到本节" data-pagefind-ignore=""></a></h2>
+<p>2026 年初，Mitchell Hashimoto 在 <a href="https://mitchellh.com/writing/my-ai-adoption-journey">My AI Adoption Journey</a> 中使用了 harness engineering 的说法，OpenAI 随后也发表了同名文章 <a href="https://openai.com/index/harness-engineering/">Harness engineering</a>。harness 指围绕 agent 的整套工作环境，包括给它的说明、可用的工具、测试和反馈回路。OpenAI 的结论是：工程师的主要工作，正在从亲手写代码转向设计环境、反馈回路和控制机制，让 agent 能可靠地完成工作。</p>
+<p>回头看，我和 AI 的协作方式前后变了三次，恰好是一个逐步学会搭建 harness 的过程：</p>
+<div class="markdown-table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>给 AI 的约束</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一阶段</td>
+<td>7 月之前</td>
+<td>几乎没有</td>
+<td>协议与 I/O 混在一起，最终废弃</td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td>7 月起（h11r、ngh2）</td>
+<td>3 个 skill 规定步骤，外加知识库和审计关卡</td>
+<td>可用，但规则越来越难维护</td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td>11 月起（ngquic）</td>
+<td>一份 AGENTS.md：边界、依据、验收标准</td>
+<td>不到两周完成 QUIC 与 HTTP/3</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg role="img" aria-label="三个阶段写给 AI 的规则规模" xmlns="http://www.w3.org/2000/svg" width="1200" height="424" viewBox="0 0 600 212" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Noto Sans CJK SC&#x27;, &#x27;Microsoft YaHei&#x27;, sans-serif">
+<title>三个阶段的规则规模</title>
+<defs><marker id="rules-size-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--paper-ink-soft,#6e6e73)"></path></marker></defs>
+<text x="24" y="59" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--paper-ink,#1d1d1f)">第一阶段</text>
+<text x="24" y="119" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--paper-ink,#1d1d1f)">第二阶段</text>
+<text x="24" y="179" font-size="15" font-weight="600" text-anchor="start" style="fill:var(--paper-ink,#1d1d1f)">第三阶段</text>
+<text x="120" y="59" font-size="14" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">几乎没有</text>
+<rect x="120" y="100" width="317.391" height="28" rx="4" style="fill:color-mix(in srgb, var(--paper-ink-soft,#6e6e73) 16%, var(--paper-surface,#ffffff))"></rect>
+<rect x="437.391" y="100" width="42.6087" height="28" rx="0" style="fill:color-mix(in srgb, var(--paper-ink-soft,#6e6e73) 34%, var(--paper-surface,#ffffff))"></rect>
+<text x="132" y="119" font-size="13" text-anchor="start" style="fill:var(--paper-ink,#1d1d1f)">知识库 1,825 行</text>
+<text x="458.7" y="146" font-size="12" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">3 个 skill</text>
+<text x="492.0" y="119" font-size="14" font-weight="600" text-anchor="start" style="fill:var(--paper-ink,#1d1d1f)">约 2,070 行</text>
+<rect x="120" y="160" width="13.3913" height="28" rx="4" style="fill:var(--paper-accent,#0066cc)"></rect>
+<text x="145.4" y="179" font-size="14" font-weight="600" text-anchor="start" style="fill:var(--paper-accent,#0066cc)">77 行 · 一份 AGENTS.md</text>
+</svg>
+<figcaption>三个阶段写给 AI 的规则规模</figcaption></figure>
+<p>ngquic 快，当然也有其他原因：ngtcp2 和 nghttp3 承担了协议最复杂的部分，前两个库也积累了不少经验。但协作方式的变化，是我体会最深的一点。</p>
+<h3 id="第一阶段没有边界">第一阶段：没有边界<a class="heading-anchor" href="#第一阶段没有边界" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>最早，我直接让 Codex 写一个 HTTP 库，几乎没有给任何约束。它很快写出了能运行的代码，但协议解析、socket、事件循环和连接管理全部混在一起，每次修改都会牵动全局。这个项目最终被我废弃了。</p>
+<p>问题不在于代码写不出来，而在于没有边界，就无法单独测试其中任何一部分，也就无从验证。</p>
+<h3 id="第二阶段规定过程">第二阶段：规定过程<a class="heading-anchor" href="#第二阶段规定过程" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>7 月从 h11r 重新开始时，我给 AI 制定了一整套规则：</p>
+<ul>
+<li>3 个 skill，分别负责实现、审计和资料调研，每个都写明了具体步骤；</li>
+<li>一份 1,825 行的知识库，记录协议细节、测试约定、Python 与 Rust 的分工等；</li>
+<li>一道审计关卡：每次改动在通过所有检查之后，还要再做一次只读审计，才算完成。</li>
+</ul>
+<p>知识库加上 3 个 skill，一共约 2,070 行。这一版比第一阶段好得多，h11r 和 ngh2 都是这样完成的。但时间一长，问题也逐渐暴露出来：规则写得越细，AI 越倾向于照着清单执行，而不是思考问题本身；知识库也总是跟不上代码的变化，维护它本身成了一项工作。</p>
+<p>OpenAI 在前面那篇文章里描述过几乎一样的经历。他们一开始也把所有说明写进一个大文件，结果失败了，原因包括：上下文是稀缺资源；指导过多等于没有指导；这类文件一写出来就开始过时。</p>
+<h3 id="第三阶段只约束边界和结果">第三阶段：只约束边界和结果<a class="heading-anchor" href="#第三阶段只约束边界和结果" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>11 月开始写 ngquic 时，我删掉了所有 skill 和知识库。</p>
+<p>面向人的规范，比如开发环境、协议上的取舍、代码与测试的风格，统一写进 CONTRIBUTING.md，人和 AI 读同一份。AGENTS.md 只写 AI 额外需要知道的三件事：</p>
+<ul>
+<li><strong>边界：</strong> 这个库负责哪个协议；socket、TLS、事件循环都在库外。</li>
+<li><strong>依据：</strong> 以 RFC 为准，主流实现只作参考。</li>
+<li><strong>验收：</strong> 改动必须通过哪些检查；没有实际运行过的检查，不能声称已经通过。</li>
+</ul>
+<p>下面是 ngquic 的 AGENTS.md 节选，可以看到它写的都是边界和规则，没有一步一步的操作说明：</p>
+<div class="expressive-code"><figure class="frame has-title"><figcaption class="header"><span class="title">AGENTS.md（节选）</span></figcaption><pre data-language="markdown"><code><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--0fw:bold;--1:#FF7A84;--1fw:bold">## Product Boundary</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#24292E;--1:#B392F0">- ngtcp2 owns connection and stream state, packet protection, loss</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">recovery, congestion control [</span><span style="--0:#C62C2C;--1:#79B8FF">...</span><span style="--0:#24292E;--1:#B392F0">] Do not reimplement native behavior</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">in the binding without a demonstrated need.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#24292E;--1:#B392F0">- Sockets, event loops, DNS, certificate storage policy and application</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">timeouts stay outside: callers pass datagrams, addresses and </span><span style="--0:#2B5581;--1:#9DB1C5">`now`</span><span style="--0:#24292E;--1:#B392F0"> in,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">and send what comes out.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#24292E;--1:#B392F0">- RFCs, ngtcp2 documentation and pinned source are authority. [</span><span style="--0:#C62C2C;--1:#79B8FF">...</span><span style="--0:#24292E;--1:#B392F0">]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">quinn, quiche and aioquic are observed practice, evidence about</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">tradeoffs rather than specification.</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--0fw:bold;--1:#FF7A84;--1fw:bold">## Working Rules</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#24292E;--1:#B392F0">- Run the checks of CONTRIBUTING.md on what you touch, and report exactly</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">which ran and their results. Never claim that a check passed without</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#24292E;--1:#B392F0">  </span></span><span style="--0:#24292E;--1:#B392F0">running it.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="## Product Boundary- ngtcp2 owns connection and stream state, packet protection, loss  recovery, congestion control [...] Do not reimplement native behavior  in the binding without a demonstrated need.- Sockets, event loops, DNS, certificate storage policy and application  timeouts stay outside: callers pass datagrams, addresses and &#x60;now&#x60; in,  and send what comes out.- RFCs, ngtcp2 documentation and pinned source are authority. [...]  quinn, quiche and aioquic are observed practice, evidence about  tradeoffs rather than specification.## Working Rules- Run the checks of CONTRIBUTING.md on what you touch, and report exactly  which ran and their results. Never claim that a check passed without  running it."><div></div></button></div></figure></div>
+<p>整份文件只有 77 行。这与 OpenAI 的做法相近：他们最终的 AGENTS.md 大约 100 行，只起目录的作用，用他们的话说，是「给 Codex 一张地图，而不是一本一千页的说明书」。</p>
+<h3 id="为什么约束要变少">为什么约束要变少<a class="heading-anchor" href="#为什么约束要变少" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>更深一层的原因是模型在变强。第二阶段的那些规则，是为当时的模型写的：它容易走偏，所以我把每一步都替它想好。到了下半年，模型的能力明显提升，<strong>过多的约束反而开始限制它</strong>：清单写得再细，也覆盖不了所有情况，遇到清单之外的问题，照着清单做事的模型反而不知道该怎么办；而在清单之内，它自己的判断往往不比我预先写好的步骤差。</p>
+<p>Anthropic 在 <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> 中把这称为提示词的「高度」：一端是写死的、像 if-else 一样脆弱的规则，另一端是空泛的、默认对方了解背景的指导，合适的位置在两者之间，具体到足以引导行为，又灵活到让模型可以自己判断。对我来说，这个位置就是只写清边界和验收标准，而后者正是上一节说的可验证性。</p>
+<h2 id="人负责什么">人负责什么<a class="heading-anchor" href="#人负责什么" aria-label="链接到本节" data-pagefind-ignore=""></a></h2>
+<h3 id="让-ai-发散由人收敛">让 AI 发散，由人收敛<a class="heading-anchor" href="#让-ai-发散由人收敛" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>不再规定步骤之后，AI 有了更多空间去提出我没想到的方案。我最常用两种提问方式。</p>
+<p>第一种是：「<strong>先调研主流实现是怎么做的，不要凭空设计。</strong>」它的作用是让 AI 在动手之前先把问题想清楚：成熟的项目是怎么做的，又为什么这样做。项目结构怎么组织、计时器怎么设计、文档用什么工具、benchmark 怎样才算公平，我都会先让 AI 去看 h11、hyper、Go、nghttp2 等项目，整理成对比。有了这些依据，它给出的方案就有据可查，而不是凭印象拼凑出来的。</p>
+<p>第二种是：「<strong>如果可以推倒重来，你会怎么设计？</strong>」这能让 AI 跳出现有代码的约束，把现有写法和理想写法并排列出来，说明各自的优劣。很多时候它给出的方案是我原先没有考虑过的；即使最后不采用，有了对比，取舍也会清楚很多。Boris Cherny 也分享过一条类似的<a href="https://x.com/bcherny/status/2017742741636321619">技巧</a>：在一次不够理想的修复之后，对 Claude 说「基于你现在了解的一切，推翻它，实现一个优雅的方案」。</p>
+<p>前者让方案有依据，后者让方案不受现有代码束缚。在这种分工里，AI 负责拓宽选项，人负责选择方向。</p>
+<h3 id="把一次的错误变成永久的约束">把一次的错误变成永久的约束<a class="heading-anchor" href="#把一次的错误变成永久的约束" aria-label="链接到本节" data-pagefind-ignore=""></a></h3>
+<p>遇到 bug 时，我会先判断它属于哪一类，再决定怎么修：</p>
+<figure><svg role="img" aria-label="遇到 bug 时的判断流程：无论走哪条路，最后都要沉淀为测试或规则" xmlns="http://www.w3.org/2000/svg" width="1520" height="640" viewBox="0 0 760 320" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Noto Sans CJK SC&#x27;, &#x27;Microsoft YaHei&#x27;, sans-serif">
+<title>遇到 bug 时的判断流程</title>
+<defs><marker id="bug-triage-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--paper-ink-soft,#6e6e73)"></path></marker></defs>
+<rect x="16" y="46" width="96" height="52" rx="26" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="64.0" y="78.0" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">发现 bug</text>
+<rect x="140" y="46" width="196" height="52" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="238.0" y="78.0" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">测试本该发现它吗？</text>
+<rect x="380" y="46" width="196" height="52" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="478.0" y="78.0" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">同类问题出现过多次吗？</text>
+<rect x="140" y="156" width="196" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="238.0" y="185.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">先补测试，再修代码</text>
+<text x="238.0" y="206.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">测试覆盖不足</text>
+<rect x="380" y="156" width="196" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="478.0" y="185.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">调整结构</text>
+<text x="478.0" y="206.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">架构问题，不再打补丁</text>
+<rect x="616" y="156" width="128" height="64" rx="12" style="fill:var(--paper-surface,#ffffff);stroke:var(--paper-line-strong,#c7c7cc);stroke-width:1.5"></rect>
+<text x="680.0" y="185.0" font-size="17" font-weight="600" text-anchor="middle" style="fill:var(--paper-ink,#1d1d1f)">直接修复</text>
+<text x="680.0" y="206.0" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">普通 bug</text>
+<rect x="140" y="252" width="604" height="48" rx="12" style="fill:color-mix(in srgb, var(--paper-accent,#0066cc) 8%, var(--paper-surface,#ffffff));stroke:var(--paper-accent,#0066cc);stroke-width:1.5"></rect>
+<text x="442" y="281" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--paper-accent,#0066cc)">最后都要沉淀为一个测试，或 AGENTS.md 里的一条规则</text>
+<polyline points="112,72 138,72" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+<polyline points="336,72 378,72" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+<text x="357" y="64" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">否</text>
+<polyline points="238,98 238,154" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+<text x="248" y="132" font-size="13" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">是</text>
+<polyline points="478,98 478,154" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+<text x="488" y="132" font-size="13" text-anchor="start" style="fill:var(--paper-ink-soft,#6e6e73)">是</text>
+<polyline points="576,72 680,72 680,154" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+<text x="628" y="64" font-size="13" text-anchor="middle" style="fill:var(--paper-ink-soft,#6e6e73)">否</text>
+<polyline points="238,220 238,250" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+<polyline points="478,220 478,250" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+<polyline points="680,220 680,250" style="fill:none;stroke:var(--paper-ink-soft,#6e6e73);stroke-width:1.5" marker-end="url(#bug-triage-arrow)"></polyline>
+</svg>
+<figcaption>遇到 bug 时的判断流程：无论走哪条路，最后都要沉淀为测试或规则</figcaption></figure>
+<p>这种判断很难交给 AI。在一次会话里，AI 只能看到眼前这一个 bug，而意识到「这已经是第三次了」，需要跨会话的记忆和归纳。把零散的问题提炼成一条规则，再落实为一个测试或者 AGENTS.md 里的一行，让它不再发生，这是人在这套协作中最重要的价值。</p>
+<p>Hashimoto 描述的做法正是如此：每当发现 agent 犯了一个错误，就花时间做出改进，确保它不会再犯同样的错误。Carlini 写 C 编译器时也是这样做的，他持续观察 Claude 犯的错，再针对这些错误设计新的测试。</p>
+<h2 id="总结">总结<a class="heading-anchor" href="#总结" aria-label="链接到本节" data-pagefind-ignore=""></a></h2>
+<p>回顾这三个库，我的经验可以归结为三条：</p>
+<ol>
+<li><strong>先找到验证手段。</strong> 把任务交给 AI 之前，先问自己：怎样判断它做对了？如果验证可以自动完成，AI 就能自主迭代；如果不能，就先投入精力让任务变得可验证，比如补充测试，或者像 Sans-I/O 这样把设计调整得便于测试。</li>
+<li><strong>约束结果，而不是过程。</strong> AGENTS.md 应该是一张地图，而不是一本手册：写清边界、依据和验收标准，具体怎么做交给 AI。</li>
+<li><strong>人负责归纳。</strong> 把反复出现的问题变成测试或规则，这种积累会持续生效。</li>
+</ol>
+<p>协议库能做得这么快，是因为它恰好同时具备了这些条件：有明确的规范，对错可以由机器检查，还有成熟的实现可以对照和复用。不是所有项目都有这样的条件，但大多数项目都可以朝这个方向靠近。</p>
+<h2 id="项目地址">项目地址<a class="heading-anchor" href="#项目地址" aria-label="链接到本节" data-pagefind-ignore=""></a></h2>
+<ul>
+<li><a href="https://github.com/cnzakii/h11r">h11r</a>：HTTP/1.1，<code>pip install h11r</code></li>
+<li><a href="https://github.com/cnzakii/ngh2">ngh2</a>：HTTP/2，<code>pip install ngh2</code></li>
+<li><a href="https://github.com/cnzakii/ngquic">ngquic</a>：QUIC 与 HTTP/3，<code>pip install ngquic</code></li>
+</ul></section></article><aside class="related-posts blog-card article-after-related"><h2>继续阅读</h2><div class="related-list"><a class="has-thumbnail" href="/blog/dubbo-integrate-deepseek/"><img src="/_astro/deepseek.BjrnCXNd_xKChW.webp" alt loading="lazy" decoding="async" width="88" height="64"><span><strong>使用 Apache Dubbo 释放 DeepSeek R1 的全部潜力</strong><small><time datetime="2025-02-18T12:32:00.000Z">2025-02-18</time></small></span></a><a class="has-thumbnail" href="/blog/gsoc-i-am-coming/"><img src="/_astro/GSoC.DB3GJu0I_25xjzc.webp" alt loading="lazy" decoding="async" width="88" height="64"><span><strong>GSoC！Apache！Dubbo！我来了！</strong><small><time datetime="2024-05-08T00:10:52.000Z">2024-05-08</time></small></span></a></div></aside><section id="comments" class="comment-section" aria-label="评论" data-astro-cid-nuen6n26><div class="giscus-host" data-giscus-host data-light-theme="light" data-dark-theme="dark" data-giscus-repo="cnzakii/cnzakii.github.io" data-giscus-repo-id="R_kgDOL3S83w" data-giscus-category="Announcements" data-giscus-category-id="DIC_kwDOL3S8384CmYHJ" data-giscus-mapping="specific" data-giscus-term="ai-http-libraries/" data-giscus-strict="1" data-giscus-reactions-enabled="0" data-giscus-emit-metadata="0" data-giscus-input-position="bottom" data-giscus-lang="zh-CN" data-giscus-loading="lazy" data-astro-cid-nuen6n26></div></section><script type="module">var e=e=>document.documentElement.dataset.theme===`dark`?e.dataset.darkTheme:e.dataset.lightTheme;function t(){let t=document.querySelector(`[data-giscus-host]`);if(!t)return;let n=document.createElement(`script`);n.src=`https://giscus.app/client.js`,n.async=!0,n.crossOrigin=`anonymous`;for(let{name:e,value:r}of t.attributes)e.startsWith(`data-giscus-`)&&e!==`data-giscus-host`&&n.setAttribute(e.replace(`data-giscus-`,`data-`),r);n.setAttribute(`data-theme`,e(t)??`light`),t.replaceChildren(n)}document.addEventListener(`astro:page-load`,t),window.addEventListener(`navfolio:theme-change`,()=>{let n=document.querySelector(`[data-giscus-host]`),r=document.querySelector(`iframe.giscus-frame`);if(!n||!r)return;let i=e(n);new URL(r.src).searchParams.get(`theme`)!==i&&t()});</script></div><aside class="right-sidebar" aria-label="阅读工具"><div class="right-sidebar-inner"><nav class="toc-card blog-card" aria-label="目录" data-toc-root data-font="article" data-expand-aria-label="展开目录" data-collapse-aria-label="收起目录" data-expand-label="显示全部" data-collapse-label="收起" data-astro-cid-y2enqxn2><h2 data-astro-cid-y2enqxn2>目录</h2><div class="toc-list-wrap" data-toc-scroll data-astro-cid-y2enqxn2><ol class="toc-tree"><li class="toc-tree-item"><a href="#背景" data-toc-link data-toc-hash="#背景" data-state="active">背景</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#现有的-python-协议库" data-toc-link data-toc-hash="#现有的-python-协议库">现有的 Python 协议库</a></li><li class="toc-tree-item"><a href="#什么是-sans-io" data-toc-link data-toc-hash="#什么是-sans-io">什么是 Sans-I/O</a></li><li class="toc-tree-item"><a href="#实现方式与结果" data-toc-link data-toc-hash="#实现方式与结果">实现方式与结果</a></li></ol></li><li class="toc-tree-item"><a href="#为什么能这么快可验证性" data-toc-link data-toc-hash="#为什么能这么快可验证性">为什么能这么快：可验证性</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#瓶颈从写转移到了验" data-toc-link data-toc-hash="#瓶颈从写转移到了验">瓶颈从「写」转移到了「验」</a></li><li class="toc-tree-item"><a href="#相关观点" data-toc-link data-toc-hash="#相关观点">相关观点</a></li><li class="toc-tree-item"><a href="#协议库为什么特别适合" data-toc-link data-toc-hash="#协议库为什么特别适合">协议库为什么特别适合</a></li></ol></li><li class="toc-tree-item"><a href="#协作方式从规定过程到搭建-harness" data-toc-link data-toc-hash="#协作方式从规定过程到搭建-harness">协作方式：从规定过程到搭建 harness</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#第一阶段没有边界" data-toc-link data-toc-hash="#第一阶段没有边界">第一阶段：没有边界</a></li><li class="toc-tree-item"><a href="#第二阶段规定过程" data-toc-link data-toc-hash="#第二阶段规定过程">第二阶段：规定过程</a></li><li class="toc-tree-item"><a href="#第三阶段只约束边界和结果" data-toc-link data-toc-hash="#第三阶段只约束边界和结果">第三阶段：只约束边界和结果</a></li><li class="toc-tree-item"><a href="#为什么约束要变少" data-toc-link data-toc-hash="#为什么约束要变少">为什么约束要变少</a></li></ol></li><li class="toc-tree-item"><a href="#人负责什么" data-toc-link data-toc-hash="#人负责什么">人负责什么</a><ol class="toc-tree toc-tree-nested"><li class="toc-tree-item"><a href="#让-ai-发散由人收敛" data-toc-link data-toc-hash="#让-ai-发散由人收敛">让 AI 发散，由人收敛</a></li><li class="toc-tree-item"><a href="#把一次的错误变成永久的约束" data-toc-link data-toc-hash="#把一次的错误变成永久的约束">把一次的错误变成永久的约束</a></li></ol></li><li class="toc-tree-item"><a href="#总结" data-toc-link data-toc-hash="#总结">总结</a></li><li class="toc-tree-item"><a href="#项目地址" data-toc-link data-toc-hash="#项目地址">项目地址</a></li></ol><script>
+          // Before first paint, move the active mark to the section named in the URL hash, so
+          // the TOC does not jump when toc-spy takes over after load.
+          (() => {
+            const wrap = document.currentScript.parentElement;
+            let hash = location.hash;
+            try {
+              hash = decodeURIComponent(hash);
+            } catch {}
+            const links = [...wrap.querySelectorAll('a[data-toc-hash]')];
+            const link = hash && links.find((a) => a.dataset.tocHash === hash);
+            if (!link) return;
+            for (const a of links) a.removeAttribute('data-state');
+            link.dataset.state = 'active';
+          })();
+        </script></div></nav></div></aside></main><dialog class="navfolio-zoom-dialog" aria-label="图片预览" data-navfolio-zoom-dialog data-astro-cid-4mixhgdw><button type="button" aria-label="关闭图片预览" data-close data-astro-cid-4mixhgdw><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-4mixhgdw="true" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button><img alt="" data-image data-astro-cid-4mixhgdw></dialog><script type="module">var e=()=>{let e=document.querySelector(`[data-navfolio-zoom-dialog]`),t=e?.querySelector(`[data-image]`);if(!e||!t)return;let n=n=>{let r=n.querySelector(`img`);r&&(t.src=r.currentSrc||r.src,t.alt=r.alt,e.showModal())};document.querySelectorAll(`[data-navfolio-zoomable]`).forEach(e=>{e.dataset.ready||(e.dataset.ready=`true`,e.addEventListener(`click`,()=>n(e)),e.addEventListener(`keydown`,t=>{(t.key===`Enter`||t.key===` `)&&(t.preventDefault(),n(e))}))}),e.dataset.ready||(e.dataset.ready=`true`,e.querySelector(`[data-close]`)?.addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{t.target===e&&e.close()}))};document.addEventListener(`astro:page-load`,e),document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e,{once:!0}):e();</script><footer data-astro-cid-jo6i4kqk>&copy; 2026 Zaki&#39;s Blog · 使用 Astro 构建<div class="social-links" data-astro-cid-jo6i4kqk><a href="https://github.com/cnzakii" target="_blank" rel="noreferrer" data-astro-cid-jo6i4kqk><span class="sr-only" data-astro-cid-jo6i4kqk>打开 GitHub 主页</span><svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.9" width="18" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-jo6i4kqk="true" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><a href="/rss.xml" data-astro-cid-jo6i4kqk><span class="sr-only" data-astro-cid-jo6i4kqk>RSS 订阅</span><svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.9" width="18" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-jo6i4kqk="true" class="lucide lucide-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></div></footer><span class="scroll-top-marker" data-scroll-top-marker aria-hidden="true" data-astro-cid-itijxtj6></span><button class="scroll-top-button" type="button" aria-label="返回顶部" title="返回顶部" data-scroll-top-button data-astro-cid-itijxtj6><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="18" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-itijxtj6="true" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button><script type="module">var e=window,t=e.__navfolioScrollTopState??={lifecycleReady:!1,observers:new Set},n=()=>{for(let e of t.observers)e.disconnect();t.observers.clear()},r=()=>{for(let e of document.querySelectorAll(`[data-scroll-top-button]`)){if(e.dataset.scrollTopReady===`true`)continue;e.dataset.scrollTopReady=`true`;let n=e.previousElementSibling,r=window.matchMedia(`(prefers-reduced-motion: reduce)`),i=t=>{e.dataset.visible=t?`true`:`false`,e.setAttribute(`aria-hidden`,String(!t)),e.tabIndex=t?0:-1};if(i(!1),n){let e=new IntersectionObserver(([e])=>{i(e.boundingClientRect.top<0&&!e.isIntersecting)});e.observe(n),t.observers.add(e)}e.addEventListener(`click`,()=>{window.scrollTo({top:0,behavior:r.matches?`auto`:`smooth`})})}};r(),t.lifecycleReady||(t.lifecycleReady=!0,document.addEventListener(`astro:before-swap`,n),document.addEventListener(`astro:page-load`,r));</script></body></html><script type="module" src="/_astro/BlogArticle.astro_astro_type_script_index_0_lang.sU3y0sR4.js"></script>
